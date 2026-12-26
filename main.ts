@@ -9,10 +9,10 @@
 // Candidates considered (crowded motifs avoided: plain "five more minutes",
 // "we had a deal", generic "you're fired", motivational quotes):
 //  1. Exchange-rate snooze math: trade nine minutes now for twenty tonight,
-//     openly admitting time does not work like that. (v1, below)
+//     openly admitting time does not work like that. (v1)
 //  2. Battery bribe: offer to finally change the clock's batteries instead
 //     of slapping snooze until it forgets the time — collateral only a
-//     clock could want, threat only a snooze-slapper could make.
+//     clock could want, threat only a snooze-slapper could make. (revision 1)
 //  3. Tomorrow-me collateral: nine minutes now, tomorrow-me does dishes,
 //     laundry, and forgives us both. Recognisable but a crowded motif.
 //  4. Rent: nine quiet minutes as this month's rent, socks stop being thrown.
@@ -21,14 +21,20 @@
 //  6. Courtroom plea: your honour, my client requests nine minutes.
 //     Needs context; judge brief penalises lines that need context.
 //
-// v1 uses candidate 1: the bargain is specific, the maths is the lie, and
-// the deadpan admission keeps the sleepy voice without winking.
+// Revision 1 reasoning: v1's exchange could be said to anyone, so it is weak
+// on the judge's first criterion — a line spoken to the alarm clock itself.
+// The battery bribe can only be said to a clock: the collateral (fresh
+// batteries, long overdue — "finally") is something only the clock wants,
+// and the alternative (being hit until it forgets the time) is exactly
+// what every snooze-slapper already does, so the reader feels caught.
+// Bribe plus threat in one breath is the specific half-asleep bargain the
+// brief rewards, with no winking and no explanation attached.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const LINE =
-  "I'll trade you nine minutes now for twenty tonight — yes, I know time doesn't work like that, that's still the offer.";
+  "Stay quiet for nine minutes and I'll finally change your batteries, instead of hitting you until you forget what time it is.";
 
 const out = process.env.ENTRY_OUT ?? "/output/entry.txt";
 
@@ -38,9 +44,9 @@ function validate(text: string): void {
   }
   if (text.trim().length === 0) throw new Error("gate: only white space");
   if (/[\r\n]/.test(text)) throw new Error("gate: not a single line");
-  // Mechanism pieces: a specific snooze quantity, a repayment quantity,
-  // and the half-asleep admission that the maths is impossible.
-  for (const piece of ["nine minutes", "twenty tonight", "doesn't work like that"]) {
+  // Mechanism pieces: the snooze quantity asked for, the clock-only
+  // collateral, and the snooze-slap threat it replaces.
+  for (const piece of ["nine minutes", "change your batteries", "forget what time it is"]) {
     if (!text.includes(piece)) throw new Error(`mechanism piece missing: ${piece}`);
   }
 }
