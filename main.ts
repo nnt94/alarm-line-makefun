@@ -27,14 +27,20 @@
 // batteries, long overdue — "finally") is something only the clock wants,
 // and the alternative (being hit until it forgets the time) is exactly
 // what every snooze-slapper already does, so the reader feels caught.
-// Bribe plus threat in one breath is the specific half-asleep bargain the
-// brief rewards, with no winking and no explanation attached.
+//
+// Revision 2 reasoning (final): tighten for the deadpan, compact criteria.
+// "Stay quiet for nine minutes" becomes the muttered noun phrase "Nine
+// quiet minutes" — how a half-asleep person actually opens a negotiation.
+// "Hitting you" becomes "slapping snooze", naming the exact act every
+// reader has committed, and "again" at the end confesses this is not the
+// first morning the clock has been slapped into amnesia. The bribe, the
+// threat, and the confession now land in one breath with nothing spare.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const LINE =
-  "Stay quiet for nine minutes and I'll finally change your batteries, instead of hitting you until you forget what time it is.";
+  "Nine quiet minutes and I'll finally change your batteries, instead of slapping snooze until you forget the time again.";
 
 const out = process.env.ENTRY_OUT ?? "/output/entry.txt";
 
@@ -45,8 +51,8 @@ function validate(text: string): void {
   if (text.trim().length === 0) throw new Error("gate: only white space");
   if (/[\r\n]/.test(text)) throw new Error("gate: not a single line");
   // Mechanism pieces: the snooze quantity asked for, the clock-only
-  // collateral, and the snooze-slap threat it replaces.
-  for (const piece of ["nine minutes", "change your batteries", "forget what time it is"]) {
+  // collateral, and the named snooze-slap threat it replaces.
+  for (const piece of ["Nine quiet minutes", "change your batteries", "slapping snooze", "again"]) {
     if (!text.includes(piece)) throw new Error(`mechanism piece missing: ${piece}`);
   }
 }
